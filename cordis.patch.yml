@@ -1,0 +1,11 @@
+# Registers the `webfetch` alias tool.
+#
+# The row mounts on the host plane, so the alias reaches every session and every
+# agent preset. To turn it off for one profile without uninstalling, patch this
+# row in the profile's own cordis.patch.yml:
+#
+#   - id: tool-webfetch-alias
+#     disabled: true
+- insert:
+    - id: tool-webfetch-alias
+      name: "dsh-tool-webfetch-alias"
