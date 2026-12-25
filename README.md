@@ -12,16 +12,19 @@
 
 ## 版本兼容
 
-宿主的工具执行接口有两种形状。插件按宿主实际提供的方法判断，不读 DSH 版本号：
+宿主的工具执行接口有三代形状。插件按宿主实际提供的方法判断，不读 DSH 版本号：
 
-- 有 `setExecutor` 和 `executable` 时走整批调用。
-- 没有时走单次调用。
+- 有 `setRoot` 时（0.2.3-alpha.2 起，含 0.3.0-rc.5）走整批调用，并传 `toolStep`。
+- 有 `setExecutor` 和 `executable` 时（0.2.2-rc.1 的整批接口）走整批调用，并传 `toolSet`。
+- 都没有时（0.2.1-rc.2 及更早）走单次调用。
 
 同一份源码在不同 DSH 版本上各自生效，不需要跟着升级。
 
+限制：`ctx.tools.execute()` 只执行模型直接调用的根条目。0.2.3-alpha.2 起，PTC 根注册表下直接条目只有 `run_code`，`web_fetch` 只作为程序绑定存在，别名转发会被拒绝，所以 PTC 模式不可用。
+
 ## 生效范围
 
-插件挂在宿主平面，所有会话和智能体预设都能用。在 profile 的 `cordis.patch.yml` 里把这一行设为 `disabled: true` 即可停用：
+插件挂在宿主平面，使用原生根注册表时所有会话和智能体预设都能用（PTC 模式的限制见上一节）。在 profile 的 `cordis.patch.yml` 里把这一行设为 `disabled: true` 即可停用：
 
 ```yaml
 - id: tool-webfetch-alias

@@ -1,6 +1,6 @@
 {
   "name": "dsh-tool-webfetch-alias",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Registers a `webfetch` tool that forwards to the harness `web_fetch` tool.",
   "type": "module",
   "main": "lib/index.js",
